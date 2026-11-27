@@ -1,6 +1,6 @@
 {
-  "name": "Ehi, it’s me!",
-  "short_name": "Ehi, it’s me!",
+  "name": "Ehi, it’s me! (personale)",
+  "short_name": "Ehi (mia)",
   "description": "Scrivi a te stesso: obiettivi, promesse e giornate che tornano dal futuro.",
   "start_url": "./",
   "scope": "./",

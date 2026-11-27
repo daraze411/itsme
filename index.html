@@ -8,8 +8,8 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Ehi, it’s me!">
-<title>Ehi, it’s me! — crescere scrivendo a te stesso</title>
+<meta name="apple-mobile-web-app-title" content="Ehi (mia)">
+<title>Ehi, it’s me! · personale</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#15121e;--bg2:#1f1a2e;--paper:#f2e8d5;--ink:#2a2118;--amber:#e8a33d;--seal:#b8412f;--mute:#9d97b0;--line:#332d47;--ok:#7fc99a;
@@ -119,6 +119,11 @@ h2{padding-bottom:6px;border-bottom:2px solid #e8a33d55;display:inline-block}
 .steps{display:flex;gap:8px;margin:6px 0 16px}
 .steps div{flex:1;text-align:center;background:#241d38;border:1px solid var(--line);border-radius:12px;padding:10px 4px;font-size:13px;font-weight:500}
 .steps i{display:block;font-style:normal;font-size:24px;margin-bottom:2px}
+.verbadge{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.03em;padding:5px 12px;border-radius:999px;margin-bottom:10px}
+.verbadge.me{background:#3a2a14;color:#ffd98a;border:1px solid #e8a33d}
+.verbadge.shared{background:#12332b;color:#8ff0d0;border:1px solid #5fc9a8}
+.verbadge.prev{background:#2b2342;color:#cbb8ff;border:1px solid #9b86f0}
+body{border-top:5px solid #e8a33d}
 [data-tip]{position:relative}
 .menu .tile[data-tip]:hover::after,.menu .tile[data-tip]:focus-visible::after{left:0;right:auto;transform:none}
 .menu .tile:nth-child(even)[data-tip]:hover::after,.menu .tile:nth-child(even)[data-tip]:focus-visible::after{left:auto;right:0}
@@ -260,6 +265,7 @@ function decode(s){
 /* ---------- viste ---------- */
 const back=(t,to='home')=>`<button class="back" data-act="go" data-v="${to}" data-tip="Torna indietro">← ${t}</button>`;
 
+const verBadge=()=>`<div class="verbadge me" data-tip="Questa è la tua versione personale, con sincronizzazione GitHub e notifiche">⭐ Versione personale · sync ${syncOn()?"attiva":"da configurare"}</div>`;
 const HERO=`<svg viewBox="0 0 200 150" aria-hidden="true"><g fill="#ffd98a"><circle cx="20" cy="30" r="2"/><circle cx="176" cy="22" r="2.6"/><circle cx="190" cy="92" r="1.6"/><circle cx="9" cy="104" r="1.6"/><circle cx="60" cy="12" r="1.4"/></g><rect x="30" y="45" width="140" height="92" rx="9" fill="#f2e8d5"/><path d="M30 137 L90 88 M170 137 L110 88" stroke="#d9c9a6" stroke-width="2" fill="none"/><path d="M30 54 Q100 112 170 54" fill="none" stroke="#cdbb94" stroke-width="3" stroke-linecap="round"/><circle cx="100" cy="97" r="19" fill="#b8412f"/><circle cx="100" cy="97" r="14" fill="none" stroke="#e88a77" stroke-width="1.6"/><path d="M100 88 V97 L107 101" fill="none" stroke="#f9d9d2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const INTRO_FEATS=[
   ['✉','Messaggi al futuro','Scrivi un testo e allega audio, foto o video. Scegli le regole ("non prima di 1 mese, non dopo 1 anno"): il giorno esatto resta una sorpresa.'],
@@ -271,7 +277,7 @@ const INTRO_FEATS=[
 ];
 function vIntro(){
   return `
-  <div class="hero">${HERO}<h1>Benvenuto in<br><em>Ehi, it’s me!</em></h1>
+  <div class="hero">${verBadge()}${HERO}<h1>Benvenuto in<br><em>Ehi, it’s me!</em></h1>
   <p class="sub">Una capsula del tempo per diventare la persona che vuoi essere. Ti scrivi oggi, il messaggio torna in una data a sorpresa e rileggendoti scopri com'eri, cosa speravi e quanta strada hai fatto.</p></div>
   <div class="steps"><div><i>✎</i>1. Scrivi</div><div><i>⏳</i>2. Dimenticalo</div><div><i>✉</i>3. Riscopri</div></div>
   ${INTRO_FEATS.map(f=>`<div class="feat"><div class="ic">${f[0]}</div><div><b>${f[1]}</b><span>${f[2]}</span></div></div>`).join('')}
@@ -286,7 +292,7 @@ function vHome(){
   const sumStats=tot?`${tot} messagg${tot===1?'io':'i'} · ${es.fatto} traguard${es.fatto===1?'o raggiunto':'i raggiunti'}`:'Ancora nessun messaggio';
   return `
   <div class="hero">
-    ${HERO}
+    ${verBadge()}${HERO}
     <h1>Ehi, <em>it’s me!</em></h1>
     <p class="sub">Scrivi a te stesso: ti risponderà il futuro. Obiettivi, promesse e giornate che tornano quando meno te lo aspetti.</p>
     <div class="chips" style="justify-content:center"><button class="chip" data-act="go" data-v="intro" data-tip="Rileggi cos'è l'app e cosa puoi farci">ℹ Come funziona</button><button class="chip" data-act="go" data-v="sync" data-tip="Collega GitHub per salvare i messaggi cifrati e ricevere le notifiche">⚙ Sync e notifiche</button></div>
@@ -326,8 +332,11 @@ function vWrite(){
   <div class="attach">
     <label class="chip" data-tip="Allega un file audio, ad esempio un vocale già registrato"><input type="file" accept="audio/*" data-kind="audio" hidden><i>🎙</i>Audio</label>
     <button class="chip${recorder?' rec':''}" data-act="rec" data-tip="Registra un vocale con il microfono (può non funzionare in anteprima)"><i>${recorder?'■':'●'}</i>${recorder?'Ferma':'Registra'}</button>
-    <label class="chip" data-tip="Allega una foto"><input type="file" accept="image/*" data-kind="foto" hidden><i>🖼</i>Foto</label>
-    <label class="chip" data-tip="Allega un video"><input type="file" accept="video/*" data-kind="video" hidden><i>🎞</i>Video</label>
+    <label class="chip" data-tip="Scegli una foto dalla galleria"><input type="file" accept="image/*" data-kind="foto" hidden><i>🖼</i>Foto</label>
+    <label class="chip" data-tip="Scegli un video dalla galleria"><input type="file" accept="video/*" data-kind="video" hidden><i>🎞</i>Video</label>
+    <label class="chip" data-tip="Apre la fotocamera frontale per farti un selfie"><input type="file" accept="image/*" capture="user" data-kind="foto" hidden><i>🤳</i>Selfie</label>
+    <label class="chip" data-tip="Apre la fotocamera per scattare una foto adesso"><input type="file" accept="image/*" capture="environment" data-kind="foto" hidden><i>📷</i>Scatta</label>
+    <label class="chip" data-tip="Apre la fotocamera per girare un video adesso"><input type="file" accept="video/*" capture="environment" data-kind="video" hidden><i>🎥</i>Filma</label>
   </div>
   ${d.media?`<p class="hint">Allegato: ${KI[d.media.kind]} ${esc(d.media.name)} (${(d.media.blob.size/1048576).toFixed(1)} MB) <button class="chip" data-act="rmmedia" data-tip="Togli l'allegato dal messaggio">✕ Togli</button></p>`:''}
   <p class="hint" style="margin-bottom:2px">Come ti senti adesso?</p>
