@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#15121e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ehi, it’s me!">
+<title>Ehi, it’s me! — crescere scrivendo a te stesso</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#15121e;--bg2:#1f1a2e;--paper:#f2e8d5;--ink:#2a2118;--amber:#e8a33d;--seal:#b8412f;--mute:#9d97b0;--line:#332d47;--ok:#7fc99a;
+--serif:'Fraunces',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#2b2142 0,var(--bg) 60%) fixed;color:#ece7f7;font:16px/1.5 var(--sans);min-height:100vh}
+#app{max-width:560px;margin:0 auto;padding:20px 16px 80px}
+h1,h2{font-family:var(--serif);font-weight:700;margin:0}
+h1{font-size:34px;line-height:1.1}
+h1 em{color:var(--amber);font-style:italic;font-weight:500}
+h2{font-size:24px;margin-bottom:10px}
+h3{font-family:var(--serif);font-size:18px;margin:22px 0 8px}
+p{margin:0 0 10px}
+.sub{color:var(--mute);margin:8px 0 20px}
+.hint{color:var(--mute);font-size:13.5px}
+.back{background:none;border:0;color:var(--mute);font:inherit;cursor:pointer;padding:6px 0;margin-bottom:6px}
+.back:hover{color:#fff}
+button,.chip{font:inherit;cursor:pointer}
+.menu{display:grid;gap:12px}
+.card{display:block;width:100%;text-align:left;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:inherit}
+button.card:hover{border-color:var(--amber);transform:translateY(-1px)}
+.card b{font-family:var(--serif);font-size:19px;display:block}
+.card span{color:var(--mute);font-size:14px}
+.banner{background:linear-gradient(90deg,#4a2a1e,#3a2340);border:1px solid var(--amber);border-radius:14px;padding:14px 16px;margin-bottom:16px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.btn{background:var(--amber);color:#2a1a05;border:0;border-radius:10px;padding:11px 16px;font-weight:700}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:#ece7f7;border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--amber)}
+.btn.danger{background:var(--seal);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.row>*{flex:1;min-width:130px}
+.fld{position:relative}
+.fld label.l{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+textarea,select,input[type=text],input[type=password]{width:100%;background:var(--paper);color:var(--ink);border:0;border-radius:10px;padding:12px;font:inherit}
+textarea{min-height:170px;resize:vertical;font-family:var(--serif);font-size:17px;line-height:1.55}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{position:relative;background:var(--bg2);border:1px solid var(--line);color:#ece7f7;border-radius:999px;padding:8px 14px;font-size:14px;user-select:none}
+.chip:hover,.chip.on{border-color:var(--amber)}
+.chip.on{background:#3a2a14}
+.chip.rec{background:var(--seal);border-color:var(--seal);color:#fff}
+.moods .chip{font-size:20px;padding:5px 12px}
+.rules{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+.err{color:#ff9d8a;margin:8px 0;min-height:1.2em;font-size:14px}
+.ok{color:var(--ok)}
+.reply{border-left:3px solid var(--amber);padding:6px 12px;margin-bottom:12px;color:var(--mute);font-style:italic}
+.env{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--paper);color:var(--ink);border:0;border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.env .stamp{flex:none;width:44px;height:44px;border-radius:50%;background:var(--seal);color:#fff;display:grid;place-items:center;font-size:20px;box-shadow:0 0 0 3px #00000022 inset}
+.env.new .stamp{animation:pulse 1.8s infinite}
+.env.sealed{background:#2a2540;color:#cfc8e6;cursor:default}
+.env.sealed .stamp{background:#4a4268}
+.env b{font-family:var(--serif);font-size:17px;display:block}
+.env small{opacity:.75}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #b8412f99}70%{box-shadow:0 0 0 12px #b8412f00}100%{box-shadow:0 0 0 0 #b8412f00}}
+.letter{background:var(--paper);color:var(--ink);border-radius:6px;padding:22px 20px;font-family:var(--serif);font-size:18px;line-height:1.65;white-space:pre-wrap;box-shadow:0 10px 30px #0006;animation:rise .5s ease}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.meta{color:var(--mute);font-size:14px;margin:0 0 12px}
+.meta strong{color:var(--amber)}
+#mediaSlot img,#mediaSlot video{max-width:100%;border-radius:10px;margin:12px 0;display:block}
+#mediaSlot audio{width:100%;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:8px 0 14px}
+th,td{padding:8px 6px;text-align:center;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mute);font-weight:500;font-size:13px}
+tr.tot td{font-weight:700;color:var(--amber);background:#2a2036}
+.tw{overflow:auto;flex-shrink:0}
+.just{text-align:justify;hyphens:auto;-webkit-hyphens:auto;color:#d6d0e6}
+.codebox{width:100%;background:#0e0b16;color:#cfe;border:1px solid var(--line);border-radius:10px;padding:10px;font:12px/1.4 ui-monospace,monospace;min-height:84px;word-break:break-all;resize:vertical}
+.entry{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.etext{white-space:pre-wrap;margin:0 0 8px;font-family:var(--serif)}
+.tm{margin-top:26px;border:1px dashed var(--line);border-radius:14px;padding:14px}
+.tm .chips{margin:8px 0 0}
+.seal-big{width:90px;height:90px;border-radius:50%;background:var(--seal);display:grid;place-items:center;font-size:40px;margin:18px auto;animation:stamp .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes stamp{from{transform:scale(2.4) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
+.center{text-align:center}
+html{background:#100e1a}
+body{background:radial-gradient(900px 520px at 50% -90px,#3b2b5e 0,transparent 70%),linear-gradient(#15111f,#100e1a) fixed}
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;background-size:220px 220px;
+  background-image:radial-gradient(1px 1px at 22px 34px,#fff9,transparent),radial-gradient(1.6px 1.6px at 96px 150px,#ffd98acc,transparent),radial-gradient(1px 1px at 170px 80px,#fff7,transparent),radial-gradient(1.2px 1.2px at 140px 200px,#cbb8ff99,transparent)}
+.hero{text-align:center;padding:4px 0 6px}
+.hero svg{width:150px;height:auto;display:block;margin:0 auto 4px;filter:drop-shadow(0 12px 26px #e8a33d40);animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+.hero h1{font-size:40px}
+.hero .sub{max-width:390px;margin:10px auto 14px}
+.menu{grid-template-columns:1fr 1fr;gap:12px}
+.tile{position:relative;text-align:left;border:1px solid var(--line);border-top:3px solid var(--c);border-radius:16px;padding:16px 14px 14px;background:linear-gradient(160deg,#261e3b,#1a1529);color:inherit;min-height:138px;display:flex;flex-direction:column;gap:3px;transition:transform .15s,box-shadow .15s}
+.tile:hover{transform:translateY(-3px);box-shadow:0 12px 26px #0008}
+.tile .ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:23px;background:color-mix(in srgb,var(--c) 24%,transparent);margin-bottom:8px}
+.tile b{font-family:var(--serif);font-size:18px;line-height:1.15}
+.tile span{color:var(--mute);font-size:13px;line-height:1.3}
+.tile .bd{position:absolute;top:10px;right:10px;background:var(--seal);color:#fff;border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font:700 12px var(--sans);font-style:normal;padding:0 7px;animation:pulse 1.8s infinite}
+.btn{background:linear-gradient(180deg,#f2b755,#e0952a);box-shadow:0 3px 0 #9a6414}
+.btn.ghost{background:transparent;box-shadow:none}
+.rules{background:linear-gradient(160deg,#241d38,#1a1529);box-shadow:0 8px 24px #0005}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 14px}
+.attach{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.types .chip,.attach .chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:12px;padding:10px 4px;font-size:13px;text-align:center}
+.types .chip i,.attach .chip i{font-style:normal;font-size:22px}
+textarea#txt,textarea#dtxt{background:repeating-linear-gradient(transparent 0 31px,#d9c9a6 31px 32px) local,var(--paper);line-height:32px;padding:8px 16px 10px;font-size:17px;border-radius:6px;box-shadow:0 10px 28px #0006;min-height:200px}
+.seal-btn{display:block;width:100%;border:0;border-radius:14px;padding:16px;font:700 18px var(--serif);color:#fff;cursor:pointer;background:radial-gradient(circle at 30% 20%,#e0705b,#b8412f 55%,#8c2c1d);box-shadow:0 6px 0 #6b1f14,0 14px 26px #b8412f55;transition:transform .1s,box-shadow .1s}
+.seal-btn:active{transform:translateY(4px);box-shadow:0 2px 0 #6b1f14}
+h2{padding-bottom:6px;border-bottom:2px solid #e8a33d55;display:inline-block}
+.feat{display:flex;gap:12px;background:linear-gradient(160deg,#241d38,#1a1529);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.feat .ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:#2f2548}
+.feat b{display:block;font-family:var(--serif);font-size:17px;margin-bottom:2px}
+.feat span{color:#bdb7d2;font-size:14px;line-height:1.4}
+.steps{display:flex;gap:8px;margin:6px 0 16px}
+.steps div{flex:1;text-align:center;background:#241d38;border:1px solid var(--line);border-radius:12px;padding:10px 4px;font-size:13px;font-weight:500}
+.steps i{display:block;font-style:normal;font-size:24px;margin-bottom:2px}
+[data-tip]{position:relative}
+.menu .tile[data-tip]:hover::after,.menu .tile[data-tip]:focus-visible::after{left:0;right:auto;transform:none}
+.menu .tile:nth-child(even)[data-tip]:hover::after,.menu .tile:nth-child(even)[data-tip]:focus-visible::after{left:auto;right:0}
+[data-tip]:hover::after,[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);background:#000;color:#fff;font:400 12.5px/1.35 var(--sans);padding:6px 9px;border-radius:6px;width:max-content;max-width:230px;z-index:60;pointer-events:none;white-space:normal;text-align:center;font-style:normal;box-shadow:0 4px 14px #0008}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+'use strict';
+const KINDS=['testo','audio','foto','video'];
+const KL={testo:'Testo',audio:'Audio',foto:'Foto',video:'Video'};
+const KI={testo:'✎',audio:'🎙',foto:'🖼',video:'🎞'};
+const MOODS=['😄','🙂','😐','😕','😢','🔥'];
+const MINS=[1,7,30,90,180,365];
+const MAXS=[7,30,90,180,365,730,1825];
+const PRE='DPA1-';
+const MAXMB=25;
+const TIPI={
+  obiettivo:{i:'🎯',l:'Obiettivo',ph:'Cosa voglio ottenere? Perché mi importa davvero?',chk:1,goal:'Come saprò di esserci riuscito?',tip:'Un traguardo che vuoi raggiungere: tra un po\' ti chiederò com\'è andata'},
+  promessa:{i:'🤝',l:'Promessa',ph:'Cosa prometto a me stesso? Perché è importante?',chk:1,goal:'Come verificherò di averla mantenuta?',tip:'Un impegno preso con te stesso: al ritorno verificherai se l\'hai mantenuto'},
+  sfida:{i:'⚡',l:'Sfida',ph:'Quale paura o fatica voglio affrontare? Cosa potrebbe fermarmi?',chk:1,goal:'Cosa conterà come "ce l\'ho fatta"?',tip:'Qualcosa che ti spaventa o ti costa fatica e vuoi affrontare'},
+  lezione:{i:'📖',l:'Lezione',ph:'Cosa ho imparato di recente che non voglio dimenticare?',tip:'Una cosa che hai imparato e che il te futuro dovrebbe ricordare'},
+  gratitudine:{i:'🙏',l:'Gratitudine',ph:'Per cosa sono grato oggi? Chi o cosa ha fatto la differenza?',tip:'Ciò che oggi ti rende grato, da riscoprire nei giorni difficili'},
+  libero:{i:'✎',l:'Libero',ph:'Caro me del futuro…',tip:'Scrivi quello che vuoi, senza uno scopo preciso'}
+};
+const TK=Object.keys(TIPI);
+const ESITI={fatto:'Fatto',parte:'In parte',no:'Non ancora'};
+
+const PROMPTS=['Oggi mi sento…','A lavoro è stata…','Sono grato per…','Una cosa che ho fatto bene:','Spero di…','Domani voglio…'];
+let diary=[], dd=null, delId=null, dflash='';
+let msgs=[], db=null, view='home', current=null, lastSealed=null, offsetDays=0, confirmWipe=false, flash='', recorder=null, recStream=null, mediaUrl=null;
+let draft=newDraft();
+function newDraft(){return {tipo:'obiettivo',goal:'',text:'',mood:'🙂',min:30,max:365,slot:'any',media:null,reply:null,err:''}}
+
+/* ---------- utilità ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const now=()=>Date.now()+offsetDays*864e5;
+const lab=d=>d===1?'1 giorno':d<30?d+' giorni':d===30?'1 mese':d<365?Math.round(d/30)+' mesi':d===365?'1 anno':Math.round(d/365)+' anni';
+const fdate=ts=>new Date(ts).toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'});
+function ago(ts){
+  const d=Math.floor((now()-ts)/864e5);
+  if(d<1)return 'oggi';
+  if(d===1)return 'ieri';
+  if(d<30)return d+' giorni fa';
+  if(d<365){const m=Math.round(d/30);return m+(m===1?' mese fa':' mesi fa')}
+  const y=Math.floor(d/365),m=Math.round((d-y*365)/30);
+  return y+(y===1?' anno':' anni')+(m?' e '+m+(m===1?' mese':' mesi'):'')+' fa';
+}
+const snip=t=>{t=(t||'').trim();return t.length>90?t.slice(0,90)+'…':t||'(solo allegato)'};
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const status=m=>now()<m.deliverAt?'viaggio':(m.openedAt?'aperto':'arrivato');
+const dayKey=ts=>{const t=new Date(ts);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+const keyTs=k=>new Date(k+'T12:00:00').getTime();
+const today=()=>dayKey(now());
+const fday=k=>new Date(keyTs(k)).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const todayEntry=()=>diary.find(e=>e.day===today());
+function streaks(){
+  const days=new Set(diary.map(e=>e.day));
+  let cur=0,k=today();
+  if(!days.has(k))k=dayKey(keyTs(k)-864e5);
+  while(days.has(k)){cur++;k=dayKey(keyTs(k)-864e5)}
+  let rec=0,run=0,prev=null;
+  [...days].sort().forEach(d=>{run=(prev&&dayKey(keyTs(prev)+864e5)===d)?run+1:1;if(run>rec)rec=run;prev=d});
+  return {cur,rec};
+}
+function echo(){
+  const c=diary.filter(e=>e.ts<=now()-30*864e5&&e.day!==today());
+  if(!c.length)return null;
+  let h=0;const s=today();for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;
+  return c[h%c.length];
+}
+
+/* ---------- archivio (IndexedDB, con ripiego in memoria) ---------- */
+function openDB(){return new Promise(res=>{try{const r=indexedDB.open('dalpassato',1);r.onupgradeneeded=()=>r.result.createObjectStore('m',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>res(null);r.onblocked=()=>res(null)}catch(e){res(null)}})}
+const store=mode=>db.transaction('m',mode).objectStore('m');
+const dbAll=()=>new Promise(res=>{if(!db)return res([]);try{const q=store('readonly').getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>res([])}catch(e){res([])}});
+const dbRaw=m=>{if(!db)return;try{store('readwrite').put(m)}catch(e){}};
+const dbPut=(m,fs)=>{if(fs!==true){m.u=Date.now();syncQueue(m)}dbRaw(m)};
+const dbDel=(id,fs)=>{if(db){try{store('readwrite').delete(id)}catch(e){}}if(fs!==true)syncRemove(id)};
+const dbClear=()=>{if(!db)return;try{store('readwrite').clear()}catch(e){}};
+
+/* ---------- logica ---------- */
+function pickDelivery(minD,maxD,slot){
+  const d=minD+Math.random()*(maxD-minD);
+  const t=new Date(now()+d*864e5);
+  const [a,b]=slot==='mattina'?[8,11]:slot==='sera'?[19,22]:[8,22];
+  t.setHours(a+Math.floor(Math.random()*(b-a)),Math.floor(Math.random()*60),0,0);
+  return Math.max(t.getTime(),now()+6e4);
+}
+function counts(tipo){
+  const c={viaggio:0,arrivato:0,aperto:0,tot:0};
+  msgs.forEach(m=>{if(!tipo||m.tipo===tipo){c[status(m)]++;c.tot++}});
+  return c;
+}
+function esiti(){
+  const c={fatto:0,parte:0,no:0,tot:0};
+  msgs.forEach(m=>{if(m.esito&&c[m.esito]!==undefined){c[m.esito]++;c.tot++}});
+  return c;
+}
+function encode(){
+  const o={v:1,m:msgs.map(m=>({i:m.id,c:m.created,d:m.deliverAt,k:m.kind,t:m.text||'',e:m.mood||'',o:m.openedAt||0,r:m.rid||'',x:(m.blob||m.lost)?1:0,p:m.tipo,g:m.goal||'',s:m.esito||'',n:m.moodNow||''})),D:diary.map(e=>({d:e.day,e:e.mood,t:e.text}))};
+  return PRE+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/=+$/,'');
+}
+function decode(s){
+  s=String(s||'').replace(/\s+/g,'');
+  if(!s.startsWith(PRE))return null;
+  let b=s.slice(PRE.length);while(b.length%4)b+='=';
+  try{
+    const o=JSON.parse(decodeURIComponent(escape(atob(b))));
+    if(!o||o.v!==1||!Array.isArray(o.m)||o.m.length>2000)return null;
+    const okN=(n,min)=>typeof n==='number'&&isFinite(n)&&n>=min&&n<4e12;
+    const out=[];
+    for(const x of o.m){
+      if(!x||typeof x.i!=='string'||x.i.length>40||x.i.length<1)return null;
+      if(!okN(x.c,1)||!okN(x.d,1)||!okN(x.o,0))return null;
+      if(!KINDS.includes(x.k)||typeof x.t!=='string'||x.t.length>5000)return null;
+      if(typeof x.e!=='string'||x.e.length>8||typeof x.r!=='string'||x.r.length>40)return null;
+      const p=x.p===undefined?'libero':x.p, g=x.g===undefined?'':x.g, s=x.s===undefined?'':x.s, n=x.n===undefined?'':x.n;
+      if(!TK.includes(p)||typeof g!=='string'||g.length>300||(s!==''&&!ESITI[s])||typeof n!=='string'||n.length>8)return null;
+      out.push({id:x.i,created:x.c,deliverAt:x.d,kind:x.k,tipo:p,goal:g,esito:s||null,moodNow:n||null,text:x.t,mood:x.e,openedAt:x.o||null,rid:x.r||null,blob:null,lost:x.x===1});
+    }
+    let dia=null;
+    if(o.D!==undefined){
+      if(!Array.isArray(o.D)||o.D.length>3000)return null;
+      dia=[];
+      for(const x of o.D){
+        if(!x||typeof x.d!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(x.d)||typeof x.e!=='string'||x.e.length>8||typeof x.t!=='string'||x.t.length>3000)return null;
+        dia.push({id:'d'+x.d,diary:1,day:x.d,ts:keyTs(x.d),mood:x.e,text:x.t});
+      }
+    }
+    return {m:out,d:dia};
+  }catch(e){return null}
+}
+
+/* ---------- viste ---------- */
+const back=(t,to='home')=>`<button class="back" data-act="go" data-v="${to}" data-tip="Torna indietro">← ${t}</button>`;
+
+const HERO=`<svg viewBox="0 0 200 150" aria-hidden="true"><g fill="#ffd98a"><circle cx="20" cy="30" r="2"/><circle cx="176" cy="22" r="2.6"/><circle cx="190" cy="92" r="1.6"/><circle cx="9" cy="104" r="1.6"/><circle cx="60" cy="12" r="1.4"/></g><rect x="30" y="45" width="140" height="92" rx="9" fill="#f2e8d5"/><path d="M30 137 L90 88 M170 137 L110 88" stroke="#d9c9a6" stroke-width="2" fill="none"/><path d="M30 54 Q100 112 170 54" fill="none" stroke="#cdbb94" stroke-width="3" stroke-linecap="round"/><circle cx="100" cy="97" r="19" fill="#b8412f"/><circle cx="100" cy="97" r="14" fill="none" stroke="#e88a77" stroke-width="1.6"/><path d="M100 88 V97 L107 101" fill="none" stroke="#f9d9d2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const INTRO_FEATS=[
+  ['✉','Messaggi al futuro','Scrivi un testo e allega audio, foto o video. Scegli le regole ("non prima di 1 mese, non dopo 1 anno"): il giorno esatto resta una sorpresa.'],
+  ['🎯','Obiettivi, promesse, sfide','Fissa un traguardo e come capirai di averlo raggiunto. Quando la busta arriva, segni com\'è andata e come ti senti adesso.'],
+  ['📔','Diario di giornata','Racconta come stai, cosa è successo, cosa speri. Tieni una serie di giorni consecutivi e ogni tanto riscopri un\'eco dal passato.'],
+  ['🔁','Rilancia','Rispondi al te di allora e fissa subito un nuovo traguardo collegato: si migliora a piccoli passi.'],
+  ['📊','Statistiche','Percentuale di traguardi raggiunti, umore delle giornate, serie e record del diario.'],
+  ['💾','Codice di salvataggio','Porti tutto su un altro dispositivo con un codice da copiare e incollare.']
+];
+function vIntro(){
+  return `
+  <div class="hero">${HERO}<h1>Benvenuto in<br><em>Ehi, it’s me!</em></h1>
+  <p class="sub">Una capsula del tempo per diventare la persona che vuoi essere. Ti scrivi oggi, il messaggio torna in una data a sorpresa e rileggendoti scopri com'eri, cosa speravi e quanta strada hai fatto.</p></div>
+  <div class="steps"><div><i>✎</i>1. Scrivi</div><div><i>⏳</i>2. Dimenticalo</div><div><i>✉</i>3. Riscopri</div></div>
+  ${INTRO_FEATS.map(f=>`<div class="feat"><div class="ic">${f[0]}</div><div><b>${f[1]}</b><span>${f[2]}</span></div></div>`).join('')}
+  <p class="hint" style="margin:14px 0">Per provare subito senza aspettare mesi, in fondo alla home c'è la Macchina del tempo: sposta l'orologio in avanti e fai arrivare i messaggi.</p>
+  <button class="seal-btn" data-act="start" data-tip="Chiudi la presentazione e vai alla home">Inizia</button>`;
+}
+function vHome(){
+  const a=counts().arrivato, tot=counts().tot, v=counts().viaggio, ap=counts().aperto;
+  const sumInbox=tot?`${a} arrivat${a===1?'o':'i'} · ${v} in viaggio`:'Ancora nessun messaggio';
+  const es=esiti(), sk=streaks();
+  const sumDiary=!diary.length?'Ancora nessuna giornata':(todayEntry()?'Oggi l\'hai scritto':'Oggi non hai ancora scritto')+' · serie di '+sk.cur+(sk.cur===1?' giorno':' giorni');
+  const sumStats=tot?`${tot} messagg${tot===1?'io':'i'} · ${es.fatto} traguard${es.fatto===1?'o raggiunto':'i raggiunti'}`:'Ancora nessun messaggio';
+  return `
+  <div class="hero">
+    ${HERO}
+    <h1>Ehi, <em>it’s me!</em></h1>
+    <p class="sub">Scrivi a te stesso: ti risponderà il futuro. Obiettivi, promesse e giornate che tornano quando meno te lo aspetti.</p>
+    <div class="chips" style="justify-content:center"><button class="chip" data-act="go" data-v="intro" data-tip="Rileggi cos'è l'app e cosa puoi farci">ℹ Come funziona</button><button class="chip" data-act="go" data-v="sync" data-tip="Collega GitHub per salvare i messaggi cifrati e ricevere le notifiche">⚙ Sync e notifiche</button></div>
+  </div>
+  ${a?`<div class="banner"><div>✉ <b>${a===1?'Hai un messaggio':'Hai '+a+' messaggi'} dal passato</b></div><button class="btn" data-act="go" data-v="inbox" data-tip="Vai alla posta per aprire le buste arrivate">Apri</button></div>`:''}
+  <div class="menu">
+    <button class="tile" style="--c:#e8a33d" data-act="newmsg" data-tip="Scrivi un testo, aggiungi audio, foto o video e scegli le regole di spedizione"><div class="ic">✎</div><b>Scrivi a te stesso</b><span>Obiettivi, promesse, lezioni</span></button>
+    <button class="tile" style="--c:#5fc9a8" data-act="diario" data-tip="Racconta la giornata appena passata: come stai, cosa è successo, cosa speri"><div class="ic">📔</div><b>Diario di oggi</b><span>${sumDiary}</span></button>
+    <button class="tile" style="--c:#e0705b" data-act="go" data-v="inbox" data-tip="Le buste arrivate da aprire e quelle ancora in viaggio">${a?`<i class="bd">${a}</i>`:''}<div class="ic">✉</div><b>Riscopri</b><span>${sumInbox}</span></button>
+    <button class="tile" style="--c:#9b86f0" data-act="go" data-v="stats" data-tip="Numeri sui tuoi messaggi e codice per salvare tutto"><div class="ic">📊</div><b>Statistiche</b><span>${sumStats}</span></button>
+  </div>
+  <div class="tm">
+    <b>⏳ Macchina del tempo (solo prova)</b>
+    <p class="hint">Per provare l'app senza aspettare mesi: sposta in avanti l'orologio. Data simulata: <b>${fdate(now())}</b></p>
+    <div class="chips">
+      <button class="chip" data-act="warp" data-d="1" data-tip="Avanza l'orologio di un giorno">+1 giorno</button>
+      <button class="chip" data-act="warp" data-d="30" data-tip="Avanza l'orologio di 30 giorni">+30 giorni</button>
+      <button class="chip" data-act="warp" data-d="365" data-tip="Avanza l'orologio di un anno">+1 anno</button>
+      <button class="chip" data-act="warp" data-d="0" data-tip="Riporta l'orologio alla data vera">Torna a oggi</button>
+      <button class="chip" data-act="demo" data-tip="Aggiunge messaggi e giornate di diario di esempio, scritti nel passato">+ esempi (messaggi e diario)</button>
+    </div>
+  </div>`;
+}
+
+function vWrite(){
+  const d=draft;
+  const opts=(arr,sel)=>arr.map(n=>`<option value="${n}"${n===sel?' selected':''}>${lab(n)}</option>`).join('');
+  const seg=(v,t,tip)=>`<button class="chip${d.slot===v?' on':''}" data-act="slot" data-v="${v}" data-tip="${tip}">${t}</button>`;
+  const T=TIPI[d.tipo];
+  return `
+  ${back('Scrivi a te stesso')}
+  ${d.reply?`<div class="reply">In risposta al te del ${fdate(d.reply.created)}: «${esc(snip(d.reply.text))}»</div>`:''}
+  <p class="hint" style="margin-bottom:2px">Che messaggio è?</p>
+  <div class="types">${TK.map(k=>`<button class="chip${d.tipo===k?' on':''}" data-act="tipo" data-v="${k}" data-tip="${esc(TIPI[k].tip)}"><i>${TIPI[k].i}</i>${TIPI[k].l}</button>`).join('')}</div>
+  <div class="fld" data-tip="Scrivi con calma: il te futuro leggerà esattamente queste parole."><textarea id="txt" maxlength="5000" placeholder="${esc(T.ph)}">${esc(d.text)}</textarea></div>
+  ${T.chk?`<div class="fld" style="margin-top:10px" data-tip="Un criterio concreto, così tra un po' saprai davvero se ce l'hai fatta"><label class="l">${esc(T.goal)}</label><input type="text" id="goal" maxlength="300" value="${esc(d.goal)}" placeholder="Es. un numero, una data, un gesto concreto"></div>`:''}
+  <div class="attach">
+    <label class="chip" data-tip="Allega un file audio, ad esempio un vocale già registrato"><input type="file" accept="audio/*" data-kind="audio" hidden><i>🎙</i>Audio</label>
+    <button class="chip${recorder?' rec':''}" data-act="rec" data-tip="Registra un vocale con il microfono (può non funzionare in anteprima)"><i>${recorder?'■':'●'}</i>${recorder?'Ferma':'Registra'}</button>
+    <label class="chip" data-tip="Allega una foto"><input type="file" accept="image/*" data-kind="foto" hidden><i>🖼</i>Foto</label>
+    <label class="chip" data-tip="Allega un video"><input type="file" accept="video/*" data-kind="video" hidden><i>🎞</i>Video</label>
+  </div>
+  ${d.media?`<p class="hint">Allegato: ${KI[d.media.kind]} ${esc(d.media.name)} (${(d.media.blob.size/1048576).toFixed(1)} MB) <button class="chip" data-act="rmmedia" data-tip="Togli l'allegato dal messaggio">✕ Togli</button></p>`:''}
+  <p class="hint" style="margin-bottom:2px">Come ti senti adesso?</p>
+  <div class="chips moods">${MOODS.map(m=>`<button class="chip${d.mood===m?' on':''}" data-act="mood" data-v="${m}" data-tip="Il tuo stato d'animo di oggi: lo ritroverai quando aprirai la busta">${m}</button>`).join('')}</div>
+  <div class="rules">
+    <b>Regole di spedizione</b>
+    <div class="row" style="margin-top:8px">
+      <div class="fld" data-tip="Il messaggio non può arrivare prima di questo tempo"><label class="l">Non prima di</label><select id="min">${opts(MINS,d.min)}</select></div>
+      <div class="fld" data-tip="Il messaggio arriverà entro questo tempo, al massimo"><label class="l">Non dopo</label><select id="max">${opts(MAXS,d.max)}</select></div>
+    </div>
+    <div class="chips" style="margin-bottom:0">
+      ${seg('any','Qualsiasi ora','Può arrivare in qualunque momento della giornata')}
+      ${seg('mattina','Mattina','Arriverà tra le 8 e le 11')}
+      ${seg('sera','Sera','Arriverà tra le 19 e le 22')}
+    </div>
+    <p class="hint" style="margin:10px 0 0">Arriverà in un giorno a caso tra ${lab(d.min)} e ${lab(d.max)} da adesso. Non lo saprai in anticipo.</p>
+  </div>
+  <div class="err">${esc(d.err)}</div>
+  <button class="seal-btn" data-act="seal" data-tip="Chiude la busta: dopo non potrai più modificarla né sapere quando arriva">Sigilla e spedisci nel futuro</button>`;
+}
+
+function vSealed(){
+  const r=lastSealed||{min:30,max:365};
+  return `
+  <div class="center">
+    <div class="seal-big">✉</div>
+    <h2>Sigillato.</h2>
+    <p class="just" style="text-align:center">Il tuo messaggio è partito. Arriverà tra ${lab(r.min)} e ${lab(r.max)}, in un momento che non conosce nemmeno l'app.</p>
+    <div class="row" style="justify-content:center;margin-top:18px">
+      <button class="btn" data-act="newmsg" data-tip="Scrivi un altro messaggio">Scrivine un altro</button>
+      <button class="btn ghost" data-act="go" data-v="home" data-tip="Torna alla schermata iniziale">Home</button>
+    </div>
+  </div>`;
+}
+
+function envelope(m){
+  const s=status(m), ic=TIPI[m.tipo].i;
+  if(s==='viaggio')return `<div class="env sealed"><div class="stamp">${ic}</div><div><b>In viaggio…</b><small>Scritto il ${fdate(m.created)} · ${ago(m.created)}</small></div></div>`;
+  return `<button class="env${s==='arrivato'?' new':''}" data-act="open" data-id="${esc(m.id)}" data-tip="${s==='arrivato'?'Apri la busta e scopri cosa pensavi':'Rileggi questo messaggio'}">
+    <div class="stamp">${s==='arrivato'?'✉':ic}</div>
+    <div><b>${s==='arrivato'?'Una busta ti aspetta':esc(snip(m.text))}</b><small>${s==='arrivato'?'Sigillata il '+fdate(m.created):'Scritto '+ago(m.created)+' · '+(m.mood||'')}</small></div></button>`;
+}
+
+function vInbox(){
+  const arr=msgs.filter(m=>status(m)==='arrivato').sort((a,b)=>a.deliverAt-b.deliverAt);
+  const via=msgs.filter(m=>status(m)==='viaggio').sort((a,b)=>a.created-b.created);
+  const ap=msgs.filter(m=>status(m)==='aperto').sort((a,b)=>b.openedAt-a.openedAt);
+  return `
+  ${back('Riscopri')}
+  <h2>Riscopri</h2>
+  ${!msgs.length?'<p class="sub">Nessun messaggio, per ora. Scrivine uno e sigillalo: tra un po\' ti farà una sorpresa.</p>':''}
+  ${arr.length?`<h3>Arrivati</h3>${arr.map(envelope).join('')}`:''}
+  ${via.length?`<h3>In viaggio (${via.length})</h3><p class="hint">Non si sa quando arriveranno. Nemmeno noi.</p>${via.map(envelope).join('')}`:''}
+  ${ap.length?`<h3>Già riscoperti</h3>${ap.map(envelope).join('')}`:''}
+  <div style="margin-top:18px"><button class="btn" data-act="newmsg" data-tip="Scrivi un nuovo messaggio al te del futuro">✎ Scrivi a te stesso</button></div>`;
+}
+
+function vDetail(){
+  const m=current;if(!m)return vInbox();
+  const orig=m.rid?msgs.find(x=>x.id===m.rid):null;
+  return `
+  ${back('Posta','inbox')}
+  <p class="meta">Scritto il <strong>${fdate(m.created)}</strong> · ${ago(m.created)} ${m.mood?' · stavi così: '+m.mood:''}</p>
+  ${m.rid?`<div class="reply">${orig?'Risposta al messaggio del '+fdate(orig.created)+': «'+esc(snip(orig.text))+'»':'Risposta a un tuo messaggio precedente'}</div>`:''}
+  <p class="meta"><strong>${TIPI[m.tipo].i} ${TIPI[m.tipo].l}</strong></p>
+  ${m.text?`<div class="letter">${esc(m.text)}</div>`:''}
+  ${m.goal?`<p class="meta" style="margin-top:12px">${esc(TIPI[m.tipo].goal)} <strong>${esc(m.goal)}</strong></p>`:''}
+  <div id="mediaSlot"></div>
+  ${(m.kind!=='testo'&&!m.blob)?'<p class="hint">L\'allegato non è incluso nel codice di salvataggio, quindi non si può ritrovare.</p>':''}
+  <div class="rules" style="margin-top:18px">
+    <b>${TIPI[m.tipo].chk?'Com\'è andata?':'E adesso?'}</b>
+    ${TIPI[m.tipo].chk?`<div class="chips">${Object.keys(ESITI).map(k=>`<button class="chip${m.esito===k?' on':''}" data-act="esito" data-v="${k}" data-tip="${k==='fatto'?'Ce l\'ho fatta':k==='parte'?'Ci sono arrivato solo in parte':'Non ci sono ancora riuscito: nessun problema, si può rilanciare'}">${k==='fatto'?'✅':k==='parte'?'🌗':'🔁'} ${ESITI[k]}</button>`).join('')}</div>`:''}
+    <p class="hint" style="margin:6px 0 0">Come ti senti adesso, rispetto a quando l'hai scritto (${m.mood||'🙂'})?</p>
+    <div class="chips moods">${MOODS.map(x=>`<button class="chip${m.moodNow===x?' on':''}" data-act="moodnow" data-v="${x}" data-tip="Il tuo stato d'animo di oggi, da confrontare con quello di allora">${x}</button>`).join('')}</div>
+  </div>
+  <div class="row" style="margin-top:18px">
+    <button class="btn" data-act="reply" data-id="${esc(m.id)}" data-tip="${TIPI[m.tipo].chk?'Fissa un nuovo traguardo collegato a questo: ti arriverà nel futuro':'Scrivi una risposta al te del passato, che arriverà nel futuro'}">${TIPI[m.tipo].chk?'🎯 Rilancia':'↩ Rispondi al te di allora'}</button>
+    <button class="btn ghost" data-act="go" data-v="inbox" data-tip="Richiudi la busta e torna alla posta">Chiudi la busta</button>
+  </div>`;
+}
+
+function vStats(){
+  const t=counts();
+  const rows=TK.map(k=>{const c=counts(k);return c.tot?`<tr><td>${TIPI[k].i} ${TIPI[k].l}</td><td>${c.viaggio}</td><td>${c.arrivato}</td><td>${c.aperto}</td><td>${c.tot}</td></tr>`:''}).join('');
+  const e=esiti(), chk=msgs.filter(m=>TIPI[m.tipo].chk&&m.esito).length;
+  return `
+  ${back('Le tue statistiche')}
+  <h2>Le tue statistiche</h2>
+  ${t.tot?`<div class="tw"><table><tr><th></th><th>In viaggio</th><th>Arrivati</th><th>Aperti</th><th>Totale</th></tr>${rows}<tr class="tot"><td>Totale</td><td>${t.viaggio}</td><td>${t.arrivato}</td><td>${t.aperto}</td><td>${t.tot}</td></tr></table></div>
+  <h3>Com'è andata davvero</h3>
+  ${e.tot?`<div class="tw"><table><tr><th></th><th>Fatti</th><th>In parte</th><th>Non ancora</th><th>Totale</th></tr><tr class="tot"><td>Obiettivi, promesse, sfide</td><td>${e.fatto}</td><td>${e.parte}</td><td>${e.no}</td><td>${e.tot}</td></tr></table></div><p class="hint">${Math.round(e.fatto/e.tot*100)}% di traguardi raggiunti. Chi si rilegge cresce: ogni «non ancora» è un punto di partenza.</p>`:'<p class="hint">Quando apri un obiettivo, una promessa o una sfida, segna com\'è andata: qui comparirà il tuo percorso.</p>'}`
+  :'<p class="sub">Le tue statistiche compariranno qui dopo il primo messaggio sigillato.</p>'}
+  ${diary.length?(()=>{const sk=streaks(),mc={};diary.forEach(x=>{mc[x.mood]=(mc[x.mood]||0)+1});return `<h3>Il diario</h3><div class="tw"><table><tr><th></th><th>Giornate</th><th>Serie attuale</th><th>Record</th></tr><tr class="tot"><td>📔 Diario</td><td>${diary.length}</td><td>${sk.cur}</td><td>${sk.rec}</td></tr></table></div><p class="hint">Umore delle giornate: ${Object.keys(mc).map(k=>k+' × '+mc[k]).join(' · ')}</p>`})():''}
+  ${t.tot?`<div id="wipe">${confirmWipe
+    ?`<p class="err">Cancellare tutti i messaggi? Non si può annullare, a meno che tu non abbia un codice di salvataggio.</p><div class="row"><button class="btn danger" data-act="wipe" data-tip="Cancella per sempre tutti i messaggi di questo dispositivo">Sì, cancella</button><button class="btn ghost" data-act="wipeno" data-tip="Non cancellare niente">Annulla</button></div>`
+    :`<button class="btn ghost" data-act="wipeask" data-tip="Cancella tutti i messaggi di questo dispositivo (ti chiederà conferma)">Azzera tutto</button>`}</div>`:''}
+
+  <h3>Salva i tuoi progressi</h3>
+  <p class="just"><b>Perché te lo chiediamo.</b> I messaggi restano solo in questo browser: se cambi telefono o browser, o cancelli i dati di navigazione, ripartono da zero. Con il codice di salvataggio li ritrovi in un attimo, ovunque.</p>
+  <p class="just"><b>Tienilo da parte:</b> nelle prossime versioni il codice potrà sbloccare ricompense speciali, e chi ha registrato più messaggi partirà avvantaggiato.</p>
+  <p class="hint">Nel codice entrano testi, date e stati d'animo. Audio, foto e video no: pesano troppo.</p>
+  <div class="fld" data-tip="Il tuo codice di salvataggio: copialo e conservalo"><textarea class="codebox" id="code" readonly>${esc(encode())}</textarea></div>
+  <div class="chips">
+    <button class="btn" data-act="copy" data-tip="Copia il codice negli appunti">Copia codice</button>
+    ${navigator.share?'<button class="btn ghost" data-act="share" data-tip="Condividi il codice con un\'altra app">Condividi…</button>':''}
+    <a class="btn ghost" style="text-decoration:none" target="_blank" rel="noopener" data-tip="Invia il codice a te stesso su WhatsApp" href="https://wa.me/?text=${encodeURIComponent('Ehi, it’s me! Il mio codice di salvataggio: '+encode())}">Invia su WhatsApp</a>
+  </div>
+  <p class="hint">Consiglio: salvalo su Google Keep, in una nota del telefono o mandalo a te stesso, così non lo perdi. Il codice cambia ogni volta che scrivi o apri un messaggio: aggiornalo ogni tanto.</p>
+  <p class="${flash.startsWith('!')?'err':'ok'}" id="flash">${esc(flash.replace(/^!/,''))}</p>
+  <h3>Hai già un codice?</h3>
+  <div class="fld" data-tip="Incolla qui il codice che avevi salvato"><input type="text" id="imp" placeholder="Incolla qui il codice che inizia con ${PRE}"></div>
+  <p class="hint" style="margin-top:6px">Caricandolo, i messaggi di questo dispositivo vengono sostituiti da quelli del codice.</p>
+  <button class="btn" data-act="import" data-tip="Ripristina i messaggi dal codice incollato">Carica codice</button>`;
+}
+
+function vDiario(){
+  const sk=streaks(), e=echo(), t=todayEntry();
+  const past=diary.filter(x=>x.day!==today()).sort((a,b)=>b.day.localeCompare(a.day));
+  return `
+  ${back('Diario')}
+  <h2>Il diario di oggi</h2>
+  <p class="meta">${esc(fday(today()))} · serie attuale: <strong>${sk.cur} ${sk.cur===1?'giorno':'giorni'}</strong></p>
+  ${e?`<div class="reply">Eco dal passato · ${ago(e.ts)} scrivevi (${e.mood||''}): «${esc(snip(e.text))}»</div>`:''}
+  <p class="hint" style="margin-bottom:2px">Com'è andata la giornata?</p>
+  <div class="chips moods" style="margin-top:4px">${MOODS.map(m=>`<button class="chip${dd.mood===m?' on':''}" data-act="dmood" data-v="${m}" data-tip="Il tuo umore di oggi">${m}</button>`).join('')}</div>
+  <div class="chips" style="margin-top:0">${PROMPTS.map(p=>`<button class="chip" data-act="dprompt" data-v="${esc(p)}" data-tip="Aggiunge questo spunto al diario: poi continui tu">${esc(p)}</button>`).join('')}</div>
+  <div class="fld" data-tip="Racconta la giornata a modo tuo: come ti senti, cosa è successo, cosa speri."><textarea id="dtxt" maxlength="3000" placeholder="Oggi mi sento bene… a lavoro è stata dura… spero di dimagrire…">${esc(dd.text)}</textarea></div>
+  <p class="${dflash.startsWith('!')?'err':'ok'}" style="min-height:1.4em;margin:8px 0">${esc(dflash.replace(/^!/,''))}</p>
+  <button class="btn" style="width:100%" data-act="dsave" data-tip="Salva la giornata. Puoi correggerla fino a mezzanotte">${t?'Aggiorna la giornata':'Salva la giornata'}</button>
+  ${past.length?`<h3>Le giornate passate</h3>${past.map(x=>`<div class="entry"><p class="meta" style="margin-bottom:4px"><strong>${esc(fday(x.day))}</strong> · ${x.mood||''} · ${ago(x.ts)}</p><p class="etext">${esc(x.text)}</p>${delId===x.id
+    ?`<span class="err">Eliminare questa giornata? Non si può annullare.</span> <button class="chip" data-act="ddel" data-id="${esc(x.id)}" data-tip="Elimina per sempre questa giornata">Sì, elimina</button> <button class="chip" data-act="ddelno" data-tip="Non eliminare">Annulla</button>`
+    :`<button class="chip" data-act="ddelask" data-id="${esc(x.id)}" data-tip="Elimina questa giornata dal diario">Elimina</button>`}</div>`).join('')}`:''}`;
+}
+
+function vSync(){
+  const c=cfg(), pub=lsGet('dpa.vapid')||'';
+  return `
+  ${back('Sync e notifiche')}
+  <h2>Sync e notifiche</h2>
+  <p class="just">I messaggi vengono <b>cifrati sul tuo dispositivo</b> e salvati nel tuo repository GitHub. Una GitHub Action controlla ogni 15 minuti se una busta è matura e ti manda la notifica.</p>
+  <p class="hint">Resta leggibile nel repository solo la data di consegna, che serve alla Action. Testi, diario, stati d'animo e allegati sono illeggibili senza la tua passphrase.</p>
+  <div class="rules">
+    <div class="fld" data-tip="Il repository dove salvare i dati, nel formato utente/nome"><label class="l">Repository</label><input type="text" id="s-repo" value="${esc(c.repo)}" placeholder="utente/nome-repository" autocapitalize="off" autocomplete="off"></div>
+    <div class="fld" style="margin-top:10px" data-tip="Token GitHub limitato a questo solo repository, con permessi Contents e Workflows (lettura e scrittura). Resta salvato su questo dispositivo"><label class="l">Token GitHub</label><input type="password" id="s-token" value="${esc(c.token)}" autocomplete="off"></div>
+    <div class="fld" style="margin-top:10px" data-tip="La chiave che cifra tutto. Usa la stessa su ogni dispositivo e non perderla: senza, i messaggi non si possono recuperare"><label class="l">Passphrase di cifratura</label><input type="password" id="s-pass" value="${esc(c.pass)}" autocomplete="off"></div>
+    <button class="btn" style="margin-top:12px" data-act="syncsave" data-tip="Salva le impostazioni, scarica i dati dal repository e carica quelli che mancano">Salva e sincronizza</button>
+    <p class="${SY.status.startsWith('!')?'err':'hint'}" id="syncstat" style="margin:8px 0 0">${esc(SY.status.replace(/^!/,''))}</p>
+  </div>
+
+  <h3>Notifiche</h3>
+  <p class="just"><b>0.</b> Installa nel repository la Action che consegna le buste (serve un token con permessi Contents e Workflows).</p>
+  <div class="chips"><button class="btn ghost" data-act="wf" data-tip="Crea nel repository il file della Action e lo script di consegna. Puoi rifarlo per aggiornarli">Installa la Action</button></div>
+  <p class="just"><b>1.</b> Genera le chiavi: quella pubblica resta qui, quella privata la copi nel segreto <code>VAPID_PRIVATE</code> del repository.</p>
+  <div class="chips"><button class="btn ghost" data-act="vapid" data-tip="Crea una nuova coppia di chiavi per le notifiche. Se ne hai già una, ne crea una nuova e dovrai aggiornare i segreti">Genera chiavi VAPID</button></div>
+  ${pub?`<div class="fld" data-tip="Chiave pubblica: va nel segreto VAPID_PUBLIC"><label class="l">Chiave pubblica (VAPID_PUBLIC)</label><textarea class="codebox" id="v-pub" readonly style="min-height:60px">${esc(pub)}</textarea></div>
+  <button class="chip" data-act="copyf" data-id="v-pub" data-tip="Copia la chiave pubblica">Copia pubblica</button>`:''}
+  ${SY.priv?`<div class="fld" style="margin-top:10px" data-tip="Chiave privata: copiala ora nel segreto VAPID_PRIVATE, non verrà più mostrata"><label class="l">Chiave privata (VAPID_PRIVATE), solo adesso</label><textarea class="codebox" id="v-priv" readonly style="min-height:60px">${esc(SY.priv)}</textarea></div>
+  <button class="chip" data-act="copyf" data-id="v-priv" data-tip="Copia la chiave privata">Copia privata</button>`:''}
+  <p class="just" style="margin-top:14px"><b>2.</b> Attiva le notifiche su questo dispositivo e copia l'iscrizione nel segreto <code>PUSH_SUBSCRIPTION</code>.</p>
+  <div class="chips"><button class="btn ghost" data-act="push" data-tip="Chiede il permesso per le notifiche e crea l'iscrizione di questo dispositivo">Attiva notifiche</button></div>
+  <div id="subbox"></div>
+  <p class="just" style="margin-top:14px"><b>3.</b> Nel repository, in Settings → Secrets and variables → Actions, crea questi segreti: <code>VAPID_PUBLIC</code>, <code>VAPID_PRIVATE</code>, <code>VAPID_SUBJECT</code> (ad esempio <code>mailto:tuamail@esempio.it</code>) e <code>PUSH_SUBSCRIPTION</code>.</p>
+  <p class="just"><b>4.</b> Per provare: Actions → "Consegna buste" → Run workflow, con "prova" attivo. Dovrebbe arrivarti una notifica entro un minuto.</p>
+  <p class="${flash.startsWith('!')?'err':'ok'}" id="flash" style="min-height:1.4em">${esc(flash.replace(/^!/,''))}</p>`;
+}
+
+const views={sync:vSync,intro:vIntro,diario:vDiario,home:vHome,write:vWrite,sealed:vSealed,inbox:vInbox,detail:vDetail,stats:vStats};
+
+function render(){
+  if(view==='write')syncDraft();
+  if(view==='diario')syncDiary();
+  $('#app').innerHTML=views[view]();
+  if(view==='detail')mountMedia();
+  window.scrollTo(0,0);
+}
+function rerenderKeep(){const y=window.scrollY;render();window.scrollTo(0,y)}
+function syncDiary(){const t=$('#dtxt');if(t&&dd)dd.text=t.value}
+function syncDraft(){const t=$('#txt');if(t)draft.text=t.value;const g=$('#goal');if(g)draft.goal=g.value}
+function mountMedia(){
+  if(mediaUrl){URL.revokeObjectURL(mediaUrl);mediaUrl=null}
+  const m=current,slot=$('#mediaSlot');
+  if(!m||!m.blob||!slot)return;
+  mediaUrl=URL.createObjectURL(m.blob);
+  const el=document.createElement(m.kind==='foto'?'img':m.kind);
+  el.src=mediaUrl;if(m.kind!=='foto')el.controls=true;
+  slot.appendChild(el);
+}
+
+/* ---------- azioni ---------- */
+function stopRec(){try{recorder&&recorder.state!=='inactive'&&recorder.stop()}catch(e){}}
+function flashNow(m,err){flash=(err?'!':'')+m;const f=$('#flash');if(f){f.className=err?'err':'ok';f.textContent=m}}
+const acts={
+  start(){lsSet('dpa.seen','1');view='home';render()},
+  async syncsave(){
+    lsSet('dpa.repo',$('#s-repo').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\.git$/,'').replace(/\/+$/,''));
+    lsSet('dpa.token',$('#s-token').value.trim());lsSet('dpa.pass',$('#s-pass').value);
+    SY.key=null;saveShas({});
+    if(!syncOn()){setStatus('!Compila repository, token e passphrase.');return}
+    try{const ch=await syncPull();if(ch&&['home','inbox','stats'].includes(view))render()}catch(e){setStatus('!Errore: '+e.message)}
+  },
+  async wf(){
+    if(!syncOn()){flashNow('Salva prima repository, token e passphrase.',true);return}
+    try{
+      for(const path of Object.keys(WF_FILES)){
+        let sha;const g=await gh('/contents/'+path);if(g.ok)sha=(await g.json()).sha;
+        const r=await gh('/contents/'+path,{method:'PUT',body:JSON.stringify(Object.assign({message:'Ehi, it’s me!: '+path,content:b64(ENC.encode(WF_FILES[path]))},sha?{sha}:{}))});
+        if(!r.ok)throw new Error(r.status===404||r.status===403?'GitHub '+r.status+': controlla repository e permessi del token (servono Contents e Workflows in lettura e scrittura)':'GitHub '+r.status);
+      }
+      flashNow('Fatto: la Action è nel repository. Ora aggiungi i segreti (passo 3).');
+    }catch(e){flashNow(e.message,true)}
+  },
+  async vapid(){await makeVapid();flash='';render()},
+  async push(){
+    try{
+      const j=await makeSubscription();
+      $('#subbox').innerHTML='<div class="fld" data-tip="Va incollata nel segreto PUSH_SUBSCRIPTION del repository"><label class="l">Iscrizione (PUSH_SUBSCRIPTION)</label><textarea class="codebox" id="v-sub" readonly>'+esc(j)+'</textarea></div><button class="chip" data-act="copyf" data-id="v-sub" data-tip="Copia l\'iscrizione">Copia iscrizione</button>';
+      flashNow('Notifiche attivate su questo dispositivo.');
+    }catch(e){flashNow(e.message,true)}
+  },
+  async copyf(d){
+    const t=$('#'+d.id);if(!t)return;
+    try{await navigator.clipboard.writeText(t.value);flashNow('Copiato.')}
+    catch(e){t.focus();t.select();flashNow('Copia non disponibile qui: il testo è selezionato, copialo a mano.',true)}
+  },
+  go(d){stopRec();if(d.v!=='sync')SY.priv='';flash='';confirmWipe=false;view=d.v;render()},
+  newmsg(){stopRec();draft=newDraft();view='write';render()},
+  mood(d){syncDraft();draft.mood=d.v;rerenderKeep()},
+  tipo(d){syncDraft();draft.tipo=d.v;rerenderKeep()},
+  esito(d){if(!current)return;current.esito=current.esito===d.v?null:d.v;dbPut(current);rerenderKeep()},
+  moodnow(d){if(!current)return;current.moodNow=d.v;dbPut(current);rerenderKeep()},
+  slot(d){syncDraft();draft.slot=d.v;rerenderKeep()},
+  rmmedia(){syncDraft();draft.media=null;rerenderKeep()},
+  async rec(){
+    if(recorder){stopRec();return}
+    syncDraft();
+    try{
+      recStream=await navigator.mediaDevices.getUserMedia({audio:true});
+      const chunks=[];recorder=new MediaRecorder(recStream);
+      recorder.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+      recorder.onstop=()=>{
+        recStream.getTracks().forEach(t=>t.stop());
+        const type=recorder.mimeType||'audio/webm';recorder=null;
+        const blob=new Blob(chunks,{type});
+        if(blob.size>MAXMB*1048576){draft.err='La registrazione è troppo lunga.'}
+        else{draft.media={kind:'audio',blob,name:'Registrazione vocale'};draft.err=''}
+        if(view==='write')rerenderKeep();
+      };
+      recorder.start();draft.err='';rerenderKeep();
+    }catch(e){recorder=null;draft.err='Il microfono non è disponibile qui: usa il pulsante Audio per caricare un file.';rerenderKeep()}
+  },
+  seal(){
+    syncDraft();const d=draft;
+    if(!d.text.trim()&&!d.media){d.err='Scrivi qualcosa o allega un file prima di sigillare.';return rerenderKeep()}
+    stopRec();
+    const m={id:uid(),created:now(),deliverAt:pickDelivery(d.min,d.max,d.slot),kind:d.media?d.media.kind:'testo',tipo:d.tipo,goal:TIPI[d.tipo].chk?d.goal.trim():'',esito:null,moodNow:null,text:d.text.trim(),mood:d.mood,openedAt:null,rid:d.reply?d.reply.id:null,blob:d.media?d.media.blob:null,lost:false};
+    msgs.push(m);dbPut(m);lastSealed={min:d.min,max:d.max};draft=newDraft();view='sealed';render();
+  },
+  open(d){
+    const m=msgs.find(x=>x.id===d.id);if(!m||status(m)==='viaggio')return;
+    if(!m.openedAt){m.openedAt=now();dbPut(m)}
+    current=m;view='detail';render();
+  },
+  reply(d){
+    const m=msgs.find(x=>x.id===d.id);
+    draft=newDraft();draft.reply=m||null;if(m&&!TIPI[m.tipo].chk)draft.tipo='libero';view='write';render();
+  },
+  warp(d){const n=+d.d;offsetDays=n===0?0:offsetDays+n;lsSet('dpa.off',String(offsetDays));render()},
+  demo(){
+    const base=now(),D=864e5;
+    [[400,40,'obiettivo','Voglio smettere di rimandare le cose che contano. Ogni sera, prima di dormire, scrivo la prima cosa da fare domani. Spero che tu sia diventato uno che comincia, non uno che aspetta.','Tre sere a settimana, per tre mesi di fila','😄'],
+     [200,5,'sfida','Questa settimana parlo davanti agli altri senza nascondermi dietro le slide. Ho paura, ma voglio farlo.','Parlare almeno cinque minuti, a voce, senza leggere','😕'],
+     [45,1,'lezione','Ho capito che la fretta mi fa sbagliare più dell\'ignoranza. Respirare dieci secondi prima di rispondere cambia tutto.','','🙂']
+    ].forEach(([c,dl,tp,t,g,e])=>{const m={id:uid(),created:base-c*D,deliverAt:base-dl*D,kind:'testo',tipo:tp,goal:g,esito:null,moodNow:null,text:t,mood:e,openedAt:null,rid:null,blob:null,lost:false};msgs.push(m);dbPut(m)});
+    [[120,'🙂','Oggi mi sento bene. A lavoro è stata dura ma ho tenuto la calma. Spero di riuscire a camminare di più.'],[75,'😕','Giornata pesante, poca energia. Domani voglio dormire meglio.'],[40,'😄','Ho finito una cosa che rimandavo da settimane. Sono fiero di me.']]
+      .forEach(([ago_,e,t])=>{const k=dayKey(base-ago_*D);if(diary.some(x=>x.day===k))return;const x={id:'d'+k,diary:1,day:k,ts:keyTs(k),mood:e,text:t};diary.push(x);dbPut(x)});
+    render();
+  },
+  wipeask(){confirmWipe=true;render()},
+  wipeno(){confirmWipe=false;render()},
+  wipe(){const ids=msgs.map(m=>m.id);msgs=[];dbClear();diary.forEach(x=>dbRaw(x));ids.forEach(syncRemove);confirmWipe=false;current=null;render()},
+  diario(){stopRec();flash='';const t=todayEntry();dd={mood:t?t.mood:'🙂',text:t?t.text:''};dflash='';delId=null;view='diario';render()},
+  dmood(d){syncDiary();dd.mood=d.v;rerenderKeep()},
+  dprompt(d){syncDiary();dd.text+=(dd.text&&!/\s$/.test(dd.text)?'\n':'')+d.v+' ';dflash='';rerenderKeep();const t=$('#dtxt');if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length)}},
+  dsave(){
+    syncDiary();
+    if(!dd.text.trim()){dflash='!Scrivi almeno una riga sulla giornata.';return rerenderKeep()}
+    const k=today();let e=todayEntry();
+    if(!e){e={id:'d'+k,diary:1,day:k};diary.push(e)}
+    e.ts=now();e.mood=dd.mood;e.text=dd.text.trim();dbPut(e);
+    dflash='Giornata salvata. A domani!';rerenderKeep();
+  },
+  ddelask(d){delId=d.id;rerenderKeep()},
+  ddelno(){delId=null;rerenderKeep()},
+  ddel(d){diary=diary.filter(e=>e.id!==d.id);dbDel(d.id);delId=null;const t=todayEntry();if(!t)dd={mood:'🙂',text:''};rerenderKeep()},
+  async copy(){
+    const c=$('#code');
+    try{await navigator.clipboard.writeText(c.value);flash='Codice copiato. Ora incollalo dove vuoi conservarlo.'}
+    catch(e){c.focus();c.select();flash='!Copia non disponibile qui: il codice è selezionato, copialo a mano.'}
+    const f=$('#flash');if(f){f.className=flash.startsWith('!')?'err':'ok';f.textContent=flash.replace(/^!/,'')}
+  },
+  async share(){try{await navigator.share({title:'Ehi, it’s me!',text:'Ehi, it’s me! Il mio codice di salvataggio: '+encode()})}catch(e){if(e&&e.name!=='AbortError'){}}},
+  import(){
+    const r=decode($('#imp').value);
+    if(!r){flash='!Codice non valido: controlla di averlo copiato per intero, a partire da '+PRE+'.';return render()}
+    const old=msgs.map(m=>m.id).concat(r.d?diary.map(x=>x.id):[]);msgs=r.m;if(r.d)diary=r.d;dbClear();const keep=new Set();msgs.forEach(x=>{keep.add(x.id);dbPut(x)});diary.forEach(x=>{keep.add(x.id);dbPut(x)});old.filter(i=>!keep.has(i)).forEach(syncRemove);current=null;flash='Fatto: messaggi e diario ripristinati.';render();
+  }
+};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');
+  if(!b||!acts[b.dataset.act])return;
+  acts[b.dataset.act](b.dataset);
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.id==='min'||t.id==='max'){
+    syncDraft();
+    draft.min=+$('#min').value;draft.max=+$('#max').value;
+    if(draft.max<=draft.min)draft.max=MAXS.find(x=>x>draft.min)||1825;
+    rerenderKeep();
+  }else if(t.type==='file'){
+    syncDraft();
+    const f=t.files&&t.files[0];if(!f)return;
+    if(f.size>MAXMB*1048576){draft.err='File troppo grande: massimo '+MAXMB+' MB.'}
+    else{draft.media={kind:t.dataset.kind,blob:f,name:f.name};draft.err=''}
+    rerenderKeep();
+  }
+});
+
+/* ---------- sincronizzazione GitHub (cifrata) ---------- */
+const SY={q:new Map(),timer:null,status:'',busy:false,key:null,keyId:'',priv:''};
+const cfg=()=>({repo:(lsGet('dpa.repo')||'').trim(),token:(lsGet('dpa.token')||'').trim(),pass:lsGet('dpa.pass')||''});
+const syncOn=()=>{const c=cfg();return !!(c.repo&&c.token&&c.pass)};
+const getShas=()=>{try{return JSON.parse(lsGet('dpa.shas')||'{}')}catch(e){return {}}};
+const saveShas=o=>lsSet('dpa.shas',JSON.stringify(o));
+const ENC=new TextEncoder(), DEC=new TextDecoder();
+const b64=u8=>{let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s)};
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const b64url=u8=>b64(u8).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const unb64url=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return unb64(s)};
+
+function setStatus(msg){
+  SY.status=msg;
+  const el=$('#syncstat');
+  if(el){el.textContent=msg.replace(/^!/,'');el.className=msg.startsWith('!')?'err':'hint'}
+}
+function gh(path,opt={}){
+  const c=cfg();
+  return fetch('https://api.github.com/repos/'+c.repo+path,Object.assign({},opt,{headers:Object.assign({Authorization:'Bearer '+c.token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'},opt.headers||{})}));
+}
+
+/* cifratura: AES-GCM 256, chiave derivata dalla passphrase con PBKDF2 */
+async function getKey(){
+  const c=cfg(),id=c.repo.toLowerCase()+'|'+c.pass;
+  if(SY.key&&SY.keyId===id)return SY.key;
+  const base=await crypto.subtle.importKey('raw',ENC.encode(c.pass),'PBKDF2',false,['deriveKey']);
+  SY.key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:ENC.encode('dal-passato:'+c.repo.toLowerCase()),iterations:200000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+  SY.keyId=id;return SY.key;
+}
+async function seal(obj){
+  const k=await getKey(),iv=crypto.getRandomValues(new Uint8Array(12));
+  const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,ENC.encode(JSON.stringify(obj))));
+  return {iv:b64(iv),ct:b64(ct)};
+}
+async function unseal(f){
+  const k=await getKey();
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(f.iv)},k,unb64(f.ct));
+  return JSON.parse(DEC.decode(pt));
+}
+
+/* da oggetto locale a record remoto, e ritorno */
+async function payloadOf(x){
+  if(x.diary)return {t:'d',dl:0,p:{day:x.day,ts:x.ts,mood:x.mood,text:x.text}};
+  const p={created:x.created,deliverAt:x.deliverAt,kind:x.kind,tipo:x.tipo,goal:x.goal||'',esito:x.esito||null,moodNow:x.moodNow||null,text:x.text||'',mood:x.mood||'',openedAt:x.openedAt||null,rid:x.rid||null,lost:!!x.lost};
+  if(x.blob)p.media={type:x.blob.type,b64:b64(new Uint8Array(await x.blob.arrayBuffer()))};
+  return {t:'m',dl:x.deliverAt,p};
+}
+function applyRemote(f,p){
+  if(f.t==='d'){
+    const e={id:f.id,diary:1,day:String(p.day),ts:+p.ts||keyTs(p.day),mood:String(p.mood||''),text:String(p.text||''),u:f.u};
+    diary=diary.filter(x=>x.id!==f.id);diary.push(e);dbPut(e,true);return;
+  }
+  const m={id:f.id,u:f.u,created:+p.created,deliverAt:+p.deliverAt,kind:KINDS.includes(p.kind)?p.kind:'testo',tipo:TIPI[p.tipo]?p.tipo:'libero',goal:String(p.goal||''),esito:ESITI[p.esito]?p.esito:null,moodNow:p.moodNow||null,text:String(p.text||''),mood:String(p.mood||''),openedAt:p.openedAt?+p.openedAt:null,rid:p.rid||null,lost:!!p.lost,blob:null};
+  if(p.media&&p.media.b64)m.blob=new Blob([unb64(p.media.b64)],{type:p.media.type||'application/octet-stream'});
+  msgs=msgs.filter(x=>x.id!==f.id);msgs.push(m);dbPut(m,true);
+}
+function removeLocal(id){diary=diary.filter(x=>x.id!==id);msgs=msgs.filter(x=>x.id!==id);dbDel(id,true)}
+const rpath=id=>'/contents/data/r/'+encodeURIComponent(id)+'.json';
+
+async function pushOne(x){
+  const body=await payloadOf(x),s=await seal(body.p);
+  const file={v:1,id:x.id,t:body.t,dl:body.dl,u:x.u||Date.now(),iv:s.iv,ct:s.ct};
+  const content=b64(ENC.encode(JSON.stringify(file)));
+  const S=getShas();
+  const put=sha=>gh(rpath(x.id),{method:'PUT',body:JSON.stringify(Object.assign({message:'sync '+x.id,content},sha?{sha}:{}))});
+  let r=await put(S[x.id]);
+  if(r.status===409||r.status===422){const g=await gh(rpath(x.id));if(g.ok){r=await put((await g.json()).sha)}}
+  if(!r.ok)throw new Error('GitHub '+r.status);
+  const j=await r.json();S[x.id]=j.content.sha;saveShas(S);
+}
+async function delOne(id){
+  const S=getShas();let sha=S[id];
+  if(!sha){const g=await gh(rpath(id));if(!g.ok)return;sha=(await g.json()).sha}
+  const r=await gh(rpath(id),{method:'DELETE',body:JSON.stringify({message:'rm '+id,sha})});
+  if(!r.ok&&r.status!==404)throw new Error('GitHub '+r.status);
+  delete S[id];saveShas(S);
+}
+function syncQueue(x){if(!syncOn())return;SY.q.set(x.id,x);clearTimeout(SY.timer);SY.timer=setTimeout(flush,900);setStatus('Sincronizzazione in corso…')}
+function syncRemove(id){if(!syncOn())return;SY.q.set(id,null);clearTimeout(SY.timer);SY.timer=setTimeout(flush,900)}
+async function flush(){
+  if(SY.busy){SY.timer=setTimeout(flush,1500);return}
+  SY.busy=true;
+  try{
+    for(const [id,x] of [...SY.q]){
+      try{if(x)await pushOne(x);else await delOne(id);SY.q.delete(id)}
+      catch(e){throw e}
+    }
+    setStatus('Sincronizzato alle '+new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}));
+  }catch(e){setStatus('!Errore di sincronizzazione: '+e.message)}
+  SY.busy=false;
+}
+async function syncPull(){
+  if(!syncOn())return false;
+  setStatus('Scarico i dati…');
+  const r=await gh('/contents/data/r');
+  let list=[];
+  if(r.status===404)list=[];
+  else if(r.status===401||r.status===403)throw new Error('token non valido o senza permessi');
+  else if(!r.ok)throw new Error('GitHub '+r.status);
+  else list=await r.json();
+  const S=getShas(),remote=new Set();let changed=false;
+  for(const it of list){
+    if(!it.name.endsWith('.json'))continue;
+    const id=decodeURIComponent(it.name.slice(0,-5));remote.add(id);
+    if(S[id]===it.sha)continue;
+    const g=await gh('/contents/data/r/'+it.name,{headers:{Accept:'application/vnd.github.raw+json'}});
+    if(!g.ok)throw new Error('GitHub '+g.status);
+    const f=await g.json();let p;
+    try{p=await unseal(f)}catch(e){throw new Error('passphrase errata o dati non leggibili')}
+    const local=f.t==='d'?diary.find(x=>x.id===id):msgs.find(x=>x.id===id);
+    if(!local||(f.u||0)>(local.u||0)){applyRemote(f,p);changed=true}
+    S[id]=it.sha;
+  }
+  for(const id of Object.keys(S)){if(!remote.has(id)){removeLocal(id);delete S[id];changed=true}}
+  saveShas(S);
+  [...msgs,...diary].forEach(x=>{if(!S[x.id]&&!remote.has(x.id))syncQueue(x)});
+  if(!SY.q.size)setStatus('Sincronizzato alle '+new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}));
+  return changed;
+}
+function pullAndRefresh(){
+  syncPull().then(ch=>{if(ch&&['home','inbox','stats'].includes(view))render()}).catch(e=>setStatus('!Errore: '+e.message));
+}
+
+/* notifiche push */
+async function makeVapid(){
+  const kp=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign']);
+  const jwk=await crypto.subtle.exportKey('jwk',kp.privateKey);
+  const pub=new Uint8Array(65);pub[0]=4;pub.set(unb64url(jwk.x),1);pub.set(unb64url(jwk.y),33);
+  lsSet('dpa.vapid',b64url(pub));SY.priv=jwk.d;
+}
+async function makeSubscription(){
+  if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window))throw new Error('questo browser non supporta le notifiche push (su iPhone installa prima l\'app dalla schermata Home)');
+  const pub=lsGet('dpa.vapid');if(!pub)throw new Error('genera prima le chiavi VAPID');
+  const perm=await Notification.requestPermission();
+  if(perm!=='granted')throw new Error('permesso notifiche negato');
+  const reg=await navigator.serviceWorker.ready;
+  const old=await reg.pushManager.getSubscription();if(old)await old.unsubscribe();
+  const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:unb64url(pub)});
+  return JSON.stringify(sub.toJSON());
+}
+
+const WF_FILES={".github/workflows/deliver.yml": "name: Consegna buste\n\non:\n  schedule:\n    - cron: '*/15 * * * *'\n  workflow_dispatch:\n    inputs:\n      prova:\n        description: 'Manda solo una notifica di prova'\n        type: boolean\n        default: false\n\npermissions:\n  contents: write\n\nconcurrency:\n  group: consegna-buste\n  cancel-in-progress: false\n\njobs:\n  deliver:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 20\n      - name: Installa web-push\n        run: npm install --no-save web-push@3\n      - name: Controlla le buste mature e notifica\n        run: node scripts/notify.mjs\n        env:\n          VAPID_PUBLIC: ${{ secrets.VAPID_PUBLIC }}\n          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}\n          VAPID_SUBJECT: ${{ secrets.VAPID_SUBJECT }}\n          PUSH_SUBSCRIPTION: ${{ secrets.PUSH_SUBSCRIPTION }}\n          TEST: ${{ inputs.prova }}\n      - name: Salva lo stato delle notifiche\n        run: |\n          git config user.name \"dal-passato-bot\"\n          git config user.email \"dal-passato-bot@users.noreply.github.com\"\n          git add data/notified.json 2>/dev/null || true\n          if ! git diff --cached --quiet; then\n            git commit -m \"stato notifiche\"\n            git pull --rebase\n            git push\n          fi\n", "scripts/notify.mjs": "// Controlla le buste mature (data di consegna passata) e manda UNA notifica push.\n// Il contenuto dei messaggi è cifrato: qui si legge solo l'id e la data di consegna.\nimport fs from 'node:fs';\nimport path from 'node:path';\nimport webpush from 'web-push';\n\nconst { VAPID_PUBLIC, VAPID_PRIVATE, VAPID_SUBJECT, PUSH_SUBSCRIPTION, TEST } = process.env;\n\nif (!VAPID_PUBLIC || !VAPID_PRIVATE || !PUSH_SUBSCRIPTION) {\n  console.error('Mancano i segreti: servono VAPID_PUBLIC, VAPID_PRIVATE e PUSH_SUBSCRIPTION (vedi README).');\n  process.exit(1);\n}\n\nwebpush.setVapidDetails(VAPID_SUBJECT || 'mailto:nessuno@example.com', VAPID_PUBLIC, VAPID_PRIVATE);\nconst sub = JSON.parse(PUSH_SUBSCRIPTION);\n\nasync function send(title, body) {\n  try {\n    await webpush.sendNotification(sub, JSON.stringify({ title, body }));\n  } catch (e) {\n    console.error('Invio non riuscito:', e.statusCode || '', e.body || e.message);\n    if (e.statusCode === 404 || e.statusCode === 410) {\n      console.error(\"L'iscrizione non è più valida: riattiva le notifiche nell'app e aggiorna il segreto PUSH_SUBSCRIPTION.\");\n    }\n    process.exit(1);\n  }\n}\n\nif (TEST === 'true') {\n  await send('Ehi, it’s me!', 'Notifica di prova: se la vedi, tutto funziona ✉');\n  console.log('Notifica di prova inviata.');\n  process.exit(0);\n}\n\nconst dir = 'data/r';\nconst stateFile = 'data/notified.json';\nlet notified = [];\ntry { notified = JSON.parse(fs.readFileSync(stateFile, 'utf8')).ids || []; } catch {}\n\nconst now = Date.now();\nconst due = [];\nif (fs.existsSync(dir)) {\n  for (const f of fs.readdirSync(dir)) {\n    if (!f.endsWith('.json')) continue;\n    try {\n      const j = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));\n      if (j.t === 'm' && typeof j.dl === 'number' && j.dl <= now && !notified.includes(j.id)) due.push(j.id);\n    } catch {}\n  }\n}\n\nif (!due.length) {\n  console.log('Nessuna busta matura.');\n  process.exit(0);\n}\n\nawait send('Ehi, it’s me!', due.length === 1 ? 'Hai una busta dal passato ✉' : 'Hai ' + due.length + ' buste dal passato ✉');\nfs.mkdirSync('data', { recursive: true });\nfs.writeFileSync(stateFile, JSON.stringify({ ids: [...notified, ...due] }, null, 1) + '\\n');\nconsole.log('Notificate ' + due.length + ' buste.');\n"};
+/* ---------- avvio ---------- */
+(async function init(){
+  offsetDays=parseFloat(lsGet('dpa.off'))||0;
+  db=await openDB();
+  const all=await dbAll();
+  diary=all.filter(m=>m.diary);
+  msgs=all.filter(m=>!m.diary).map(m=>Object.assign({lost:false,blob:null,tipo:'libero',goal:'',esito:null,moodNow:null},m));
+  if(!lsGet('dpa.seen')&&!msgs.length&&!diary.length)view='intro';
+  render();
+  if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+  if(syncOn())pullAndRefresh();
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&syncOn())pullAndRefresh()});
+})();
+</script>
+</body>
+</html>
